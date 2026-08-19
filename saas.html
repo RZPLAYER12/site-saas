@@ -1,0 +1,2488 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ribeiro Gestão - Sistema completo de gestão empresarial">
+    <title>Ribeiro Gestão</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+
+<body>
+
+<!-- ================= LOGIN ================= -->
+
+<section id="loginScreen">
+
+    <div class="login-box">
+
+        <div class="logo">RG</div>
+
+        <h1>Ribeiro Gestão</h1>
+
+        <p class="login-subtitle">
+            Gestão empresarial simples e inteligente
+        </p>
+
+        <div id="loginError" class="login-error">
+            E-mail ou senha incorretos.
+        </div>
+
+        <form id="loginForm">
+
+            <div class="form-group">
+                <label>E-mail</label>
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="seu@email.com"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Senha</label>
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Digite sua senha"
+                    required
+                >
+            </div>
+
+            <div class="login-options">
+
+                <label>
+                    <input type="checkbox" id="remember">
+                    Lembrar-me
+                </label>
+
+                <a href="#" onclick="forgotPassword(event)">
+                    Esqueci minha senha
+                </a>
+
+            </div>
+
+            <button class="btn btn-primary btn-full" type="submit">
+                Entrar
+            </button>
+
+        </form>
+
+        <p style="text-align:center;color:var(--muted);font-size:12px;margin-top:20px;">
+            Demonstração: admin@ribeiro.com / 123456
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= APP ================= -->
+
+<div id="app">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">RG</div>
+
+            <div>
+                <strong>Ribeiro Gestão</strong>
+                <small>Painel administrativo</small>
+            </div>
+
+        </div>
+
+        <div class="nav-title">Principal</div>
+
+        <button class="nav-item active" data-page="dashboard">
+            <span class="nav-icon">📊</span>
+            Dashboard
+        </button>
+
+        <button class="nav-item" data-page="vendas">
+            <span class="nav-icon">🛒</span>
+            Vendas
+        </button>
+
+        <button class="nav-item" data-page="produtos">
+            <span class="nav-icon">📦</span>
+            Produtos
+        </button>
+
+        <button class="nav-item" data-page="estoque">
+            <span class="nav-icon">📋</span>
+            Estoque
+        </button>
+
+        <button class="nav-item" data-page="clientes">
+            <span class="nav-icon">👥</span>
+            Clientes
+        </button>
+
+        <button class="nav-item" data-page="fiado">
+            <span class="nav-icon">💳</span>
+            Fiado
+        </button>
+
+        <button class="nav-item" data-page="financeiro">
+            <span class="nav-icon">💰</span>
+            Financeiro
+        </button>
+
+        <button class="nav-item" data-page="orcamentos">
+            <span class="nav-icon">🧾</span>
+            Orçamentos
+        </button>
+
+        <div class="nav-title">Análises</div>
+
+        <button class="nav-item" data-page="relatorios">
+            <span class="nav-icon">📈</span>
+            Relatórios
+        </button>
+
+        <div class="nav-title">Sistema</div>
+
+        <button class="nav-item" data-page="configuracoes">
+            <span class="nav-icon">⚙️</span>
+            Configurações
+        </button>
+
+        <button class="nav-item" onclick="logout()">
+            <span class="nav-icon">🚪</span>
+            Sair
+        </button>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <button class="mobile-menu" onclick="toggleSidebar()">
+                ☰
+            </button>
+
+            <div>
+                <strong id="pageTitle">Dashboard</strong>
+            </div>
+
+            <div class="topbar-right">
+
+                <button class="icon-btn" onclick="toggleDarkMode()" title="Tema">
+                    🌙
+                </button>
+
+                <button class="icon-btn" onclick="showToast('Você não possui novas notificações.')">
+                    🔔
+                </button>
+
+                <div class="user">
+
+                    <div class="avatar">R</div>
+
+                    <div class="user-info">
+                        <strong>Administrador</strong>
+                        <small style="display:block;color:var(--muted)">
+                            Administrador
+                        </small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="content">
+
+            <!-- ================= DASHBOARD ================= -->
+
+            <div class="page active" id="page-dashboard">
+
+                <div class="page-header">
+
+                    <div>
+                        <h1>Dashboard</h1>
+                        <p>Visão geral da sua empresa.</p>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="openSaleModal()">
+                        + Nova venda
+                    </button>
+
+                </div>
+
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Vendas hoje</span>
+                            <span class="stat-icon">🛒</span>
+                        </div>
+                        <h2 id="statTodaySales">R$ 0,00</h2>
+                        <small class="muted" id="statTodayCount">0 vendas</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Vendas do mês</span>
+                            <span class="stat-icon">📊</span>
+                        </div>
+                        <h2 id="statMonthSales">R$ 0,00</h2>
+                        <small class="muted" id="statMonthCount">0 vendas</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Lucro do mês</span>
+                            <span class="stat-icon">💰</span>
+                        </div>
+                        <h2 id="statMonthProfit">R$ 0,00</h2>
+                        <small class="muted">Receita − custo − despesas</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Despesas</span>
+                            <span class="stat-icon">📉</span>
+                        </div>
+                        <h2 id="statExpenses">R$ 0,00</h2>
+                        <small class="muted">Este mês</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>A receber</span>
+                            <span class="stat-icon">💳</span>
+                        </div>
+                        <h2 id="statReceivable">R$ 0,00</h2>
+                        <small class="muted" id="statReceivableCount">0 clientes</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Estoque</span>
+                            <span class="stat-icon">📦</span>
+                        </div>
+                        <h2 id="statStockTotal">0</h2>
+                        <small class="warning" id="statLowStock">0 produtos baixos</small>
+                    </div>
+
+                </div>
+
+
+                <div class="dashboard-grid">
+
+                    <div class="card">
+
+                        <div class="card-header">
+                            <h3>Vendas dos últimos 7 dias</h3>
+                        </div>
+
+                        <div class="chart" id="salesChart"></div>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <div class="card-header">
+                            <h3>Atividades recentes</h3>
+                        </div>
+
+                        <div id="activityList"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= VENDAS ================= -->
+
+            <div class="page" id="page-vendas">
+
+                <div class="page-header">
+
+                    <div>
+                        <h1>Vendas</h1>
+                        <p>Gerencie todas as vendas da empresa.</p>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="openSaleModal()">
+                        + Nova venda
+                    </button>
+
+                </div>
+
+                <div class="card">
+
+                    <div class="toolbar">
+                        <input
+                            class="search"
+                            id="saleSearch"
+                            placeholder="Pesquisar venda ou cliente..."
+                            oninput="state.saleSearch=this.value; renderSales();"
+                        >
+
+                        <select class="search" id="saleStatusFilter" style="max-width:180px;" onchange="state.saleStatus=this.value; renderSales();">
+                            <option value="">Todos os status</option>
+                            <option value="Pago">Pago</option>
+                            <option value="Pendente">Pendente</option>
+                        </select>
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table id="salesTable">
+
+                            <thead>
+                                <tr>
+                                    <th>Número</th>
+                                    <th>Cliente</th>
+                                    <th>Data</th>
+                                    <th>Valor</th>
+                                    <th>Pagamento</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="salesBody"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= PRODUTOS ================= -->
+
+            <div class="page" id="page-produtos">
+
+                <div class="page-header">
+
+                    <div>
+                        <h1>Produtos</h1>
+                        <p>Cadastre e gerencie seus produtos.</p>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="openProductModal()">
+                        + Novo produto
+                    </button>
+
+                </div>
+
+                <div class="stats" style="grid-template-columns:repeat(4,1fr);">
+
+                    <div class="stat-card">
+                        <span>Total de produtos</span>
+                        <h2 id="productCount">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Estoque baixo</span>
+                        <h2 class="negative" id="productLowCount">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Valor investido</span>
+                        <h2 id="productInvested">R$ 0,00</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Valor de venda</span>
+                        <h2 id="productSaleValue">R$ 0,00</h2>
+                    </div>
+
+                </div>
+
+                <div class="card">
+
+                    <div class="toolbar">
+
+                        <input
+                            class="search"
+                            id="productSearch"
+                            placeholder="Pesquisar produto ou código..."
+                            oninput="state.productSearch=this.value; renderProducts();"
+                        >
+
+                        <select class="search" id="productCategoryFilter" style="max-width:180px;" onchange="state.productCategory=this.value; renderProducts();">
+                            <option value="">Todas categorias</option>
+                            <option value="Celulares">Celulares</option>
+                            <option value="Acessórios">Acessórios</option>
+                            <option value="Informática">Informática</option>
+                            <option value="Outros">Outros</option>
+                        </select>
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table id="productTable">
+
+                            <thead>
+                                <tr>
+                                    <th>Produto</th>
+                                    <th>Código</th>
+                                    <th>Categoria</th>
+                                    <th>Custo</th>
+                                    <th>Venda</th>
+                                    <th>Estoque</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="productBody"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= ESTOQUE ================= -->
+
+            <div class="page" id="page-estoque">
+
+                <div class="page-header">
+
+                    <div>
+                        <h1>Estoque</h1>
+                        <p>Controle de entrada e saída de produtos.</p>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="openStockModal()">
+                        + Movimentar estoque
+                    </button>
+
+                </div>
+
+                <div class="card">
+
+                    <div class="toolbar">
+
+                        <input
+                            class="search"
+                            id="stockSearch"
+                            placeholder="Pesquisar produto..."
+                            oninput="state.stockSearch=this.value; renderStock();"
+                        >
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table id="stockTable">
+
+                            <thead>
+                                <tr>
+                                    <th>Produto</th>
+                                    <th>Estoque atual</th>
+                                    <th>Mínimo</th>
+                                    <th>Última movimentação</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="stockBody"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= CLIENTES ================= -->
+
+            <div class="page" id="page-clientes">
+
+                <div class="page-header">
+
+                    <div>
+                        <h1>Clientes</h1>
+                        <p>Gerencie seus clientes e histórico de compras.</p>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="openClientModal()">
+                        + Novo cliente
+                    </button>
+
+                </div>
+
+                <div class="card">
+
+                    <div class="toolbar">
+
+                        <input
+                            class="search"
+                            id="clientSearch"
+                            placeholder="Pesquisar cliente..."
+                            oninput="state.clientSearch=this.value; renderClients();"
+                        >
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table id="clientTable">
+
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>Telefone</th>
+                                    <th>E-mail</th>
+                                    <th>Compras</th>
+                                    <th>Em aberto</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="clientBody"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= FIADO ================= -->
+
+            <div class="page" id="page-fiado">
+
+                <div class="page-header">
+
+                    <div>
+                        <h1>Fiado / Contas a receber</h1>
+                        <p>Acompanhe os valores pendentes dos clientes.</p>
+                    </div>
+
+                </div>
+
+                <div class="stats" style="grid-template-columns:repeat(3,1fr);">
+
+                    <div class="stat-card">
+                        <span>Total a receber</span>
+                        <h2 id="fiadoTotal">R$ 0,00</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Em aberto</span>
+                        <h2 id="fiadoOpenCount">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Atrasados</span>
+                        <h2 class="negative" id="fiadoLateCount">0</h2>
+                    </div>
+
+                </div>
+
+                <div class="card">
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Cliente</th>
+                                    <th>Original</th>
+                                    <th>Pago</th>
+                                    <th>Restante</th>
+                                    <th>Vencimento</th>
+                                    <th>Status</th>
+                                    <th>Ação</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="fiadoBody"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= FINANCEIRO ================= -->
+
+            <div class="page" id="page-financeiro">
+
+                <div class="page-header">
+
+                    <div>
+                        <h1>Financeiro</h1>
+                        <p>Controle completo das movimentações financeiras.</p>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="openFinanceModal()">
+                        + Nova movimentação
+                    </button>
+
+                </div>
+
+                <div class="stats" style="grid-template-columns:repeat(4,1fr);">
+
+                    <div class="stat-card">
+                        <span>Entradas</span>
+                        <h2 class="positive" id="financeIn">R$ 0,00</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Saídas</span>
+                        <h2 class="negative" id="financeOut">R$ 0,00</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Saldo</span>
+                        <h2 id="financeBalance">R$ 0,00</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Lucro</span>
+                        <h2 class="positive" id="financeProfit">R$ 0,00</h2>
+                    </div>
+
+                </div>
+
+                <div class="card">
+
+                    <div class="toolbar">
+
+                        <select class="search" id="financeTypeFilter" style="max-width:180px;" onchange="state.financeType=this.value; renderFinance();">
+                            <option value="">Todas</option>
+                            <option value="Entrada">Entradas</option>
+                            <option value="Saída">Saídas</option>
+                        </select>
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Descrição</th>
+                                    <th>Categoria</th>
+                                    <th>Data</th>
+                                    <th>Forma</th>
+                                    <th>Valor</th>
+                                    <th>Tipo</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="financeBody"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= ORÇAMENTOS ================= -->
+
+            <div class="page" id="page-orcamentos">
+
+                <div class="page-header">
+
+                    <div>
+                        <h1>Orçamentos</h1>
+                        <p>Crie e acompanhe seus orçamentos.</p>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="openBudgetModal()">
+                        + Novo orçamento
+                    </button>
+
+                </div>
+
+                <div class="card">
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Número</th>
+                                    <th>Cliente</th>
+                                    <th>Data</th>
+                                    <th>Validade</th>
+                                    <th>Valor</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="budgetBody"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= RELATÓRIOS ================= -->
+
+            <div class="page" id="page-relatorios">
+
+                <div class="page-header">
+
+                    <div>
+                        <h1>Relatórios</h1>
+                        <p>Analise os resultados da sua empresa.</p>
+                    </div>
+
+                    <button class="btn btn-secondary" onclick="exportData()">
+                        📥 Exportar
+                    </button>
+
+                </div>
+
+                <div class="report-grid">
+
+                    <div class="card">
+                        <h3>Vendas</h3>
+                        <p style="color:var(--muted);margin:10px 0;">
+                            Relatório completo de vendas.
+                        </p>
+                        <button class="btn btn-primary" onclick="exportData()">
+                            Gerar
+                        </button>
+                    </div>
+
+                    <div class="card">
+                        <h3>Lucros</h3>
+                        <p style="color:var(--muted);margin:10px 0;">
+                            Análise de lucro e margem.
+                        </p>
+                        <button class="btn btn-primary" onclick="exportData()">
+                            Gerar
+                        </button>
+                    </div>
+
+                    <div class="card">
+                        <h3>Estoque</h3>
+                        <p style="color:var(--muted);margin:10px 0;">
+                            Produtos e movimentações.
+                        </p>
+                        <button class="btn btn-primary" onclick="exportData()">
+                            Gerar
+                        </button>
+                    </div>
+
+                    <div class="card">
+                        <h3>Clientes</h3>
+                        <p style="color:var(--muted);margin:10px 0;">
+                            Histórico e desempenho.
+                        </p>
+                        <button class="btn btn-primary" onclick="exportData()">
+                            Gerar
+                        </button>
+                    </div>
+
+                    <div class="card">
+                        <h3>Contas a receber</h3>
+                        <p style="color:var(--muted);margin:10px 0;">
+                            Valores pendentes.
+                        </p>
+                        <button class="btn btn-primary" onclick="exportData()">
+                            Gerar
+                        </button>
+                    </div>
+
+                    <div class="card">
+                        <h3>Despesas</h3>
+                        <p style="color:var(--muted);margin:10px 0;">
+                            Análise das despesas.
+                        </p>
+                        <button class="btn btn-primary" onclick="exportData()">
+                            Gerar
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= CONFIGURAÇÕES ================= -->
+
+            <div class="page" id="page-configuracoes">
+
+                <div class="page-header">
+
+                    <div>
+                        <h1>Configurações</h1>
+                        <p>Personalize o Ribeiro Gestão.</p>
+                    </div>
+
+                </div>
+
+                <div class="card">
+
+                    <div class="card-header">
+                        <h3>Informações da empresa</h3>
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>Nome da empresa</label>
+                            <input id="companyName">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Telefone</label>
+                            <input id="companyPhone">
+                        </div>
+
+                        <div class="form-group">
+                            <label>E-mail</label>
+                            <input id="companyEmail">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Moeda</label>
+                            <select id="companyCurrency">
+                                <option>BRL - Real brasileiro</option>
+                                <option>USD - Dólar</option>
+                                <option>EUR - Euro</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group full">
+                            <label>Endereço</label>
+                            <input id="companyAddress" placeholder="Endereço da empresa">
+                        </div>
+
+                    </div>
+
+                    <button class="btn btn-primary" onclick="saveSettings()">
+                        Salvar alterações
+                    </button>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-header">
+                        <h3>Aparência</h3>
+                    </div>
+
+                    <button class="btn btn-secondary" onclick="toggleDarkMode()">
+                        🌙 Alternar tema claro/escuro
+                    </button>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-header">
+                        <h3>Dados</h3>
+                    </div>
+
+                    <p style="color:var(--muted);margin-bottom:14px;">
+                        Todos os dados (produtos, clientes, vendas, estoque e financeiro) ficam salvos
+                        automaticamente na sua conta e continuam disponíveis da próxima vez que você abrir o sistema.
+                    </p>
+
+                    <button class="btn btn-danger" onclick="resetAllData()">
+                        Restaurar dados de demonstração
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ================= MODAL PRODUTO ================= -->
+
+<div class="modal" id="productModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2 id="productModalTitle">Novo produto</h2>
+            <button class="close" onclick="closeModal('productModal')">×</button>
+        </div>
+
+        <form id="productForm">
+
+            <input type="hidden" id="productId">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Nome *</label>
+                    <input id="productName" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Código *</label>
+                    <input id="productCode" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Categoria</label>
+                    <select id="productCategory">
+                        <option>Celulares</option>
+                        <option>Acessórios</option>
+                        <option>Informática</option>
+                        <option>Outros</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Marca</label>
+                    <input id="productBrand">
+                </div>
+
+                <div class="form-group">
+                    <label>Preço de custo *</label>
+                    <input id="productCost" type="number" step="0.01" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Preço de venda *</label>
+                    <input id="productPrice" type="number" step="0.01" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Quantidade em estoque</label>
+                    <input id="productQuantity" type="number" min="0" value="0">
+                </div>
+
+                <div class="form-group">
+                    <label>Estoque mínimo</label>
+                    <input id="productMinimum" type="number" min="0" value="1">
+                </div>
+
+                <div class="form-group full">
+                    <label>Descrição</label>
+                    <textarea id="productDescription" rows="3"></textarea>
+                </div>
+
+            </div>
+
+            <button class="btn btn-primary btn-full" type="submit" id="productSubmitBtn">
+                Cadastrar produto
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ================= MODAL CLIENTE ================= -->
+
+<div class="modal" id="clientModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2 id="clientModalTitle">Novo cliente</h2>
+            <button class="close" onclick="closeModal('clientModal')">×</button>
+        </div>
+
+        <form id="clientForm">
+
+            <input type="hidden" id="clientId">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Nome *</label>
+                    <input id="clientName" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Telefone</label>
+                    <input id="clientPhone">
+                </div>
+
+                <div class="form-group">
+                    <label>E-mail</label>
+                    <input id="clientEmail" type="email">
+                </div>
+
+                <div class="form-group">
+                    <label>CPF</label>
+                    <input id="clientCpf">
+                </div>
+
+                <div class="form-group full">
+                    <label>Endereço</label>
+                    <input id="clientAddress">
+                </div>
+
+                <div class="form-group full">
+                    <label>Observações</label>
+                    <textarea id="clientNotes" rows="3"></textarea>
+                </div>
+
+            </div>
+
+            <button class="btn btn-primary btn-full" type="submit" id="clientSubmitBtn">
+                Cadastrar cliente
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ================= MODAL VENDA ================= -->
+
+<div class="modal" id="saleModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Nova venda</h2>
+            <button class="close" onclick="closeModal('saleModal')">×</button>
+        </div>
+
+        <form id="saleForm">
+
+            <div class="form-group">
+                <label>Cliente</label>
+                <select id="saleClient">
+                    <option value="">Consumidor final</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Produto</label>
+                <select id="saleProduct" onchange="updateSaleTotal()"></select>
+                <div class="field-hint" id="saleStockHint"></div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Quantidade</label>
+                    <input type="number" id="saleQuantity" value="1" min="1" oninput="updateSaleTotal()">
+                </div>
+
+                <div class="form-group">
+                    <label>Desconto (R$)</label>
+                    <input type="number" id="saleDiscount" value="0" min="0" step="0.01" oninput="updateSaleTotal()">
+                </div>
+
+                <div class="form-group">
+                    <label>Forma de pagamento</label>
+                    <select id="salePayment">
+                        <option>PIX</option>
+                        <option>Dinheiro</option>
+                        <option>Cartão de débito</option>
+                        <option>Cartão de crédito</option>
+                        <option>Transferência</option>
+                        <option>Fiado</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Total</label>
+                    <input id="saleTotal" value="R$ 0,00" readonly>
+                </div>
+
+            </div>
+
+            <button class="btn btn-success btn-full" type="submit">
+                Finalizar venda
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ================= MODAL ESTOQUE ================= -->
+
+<div class="modal" id="stockModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Movimentar estoque</h2>
+            <button class="close" onclick="closeModal('stockModal')">×</button>
+        </div>
+
+        <form id="stockForm">
+
+            <div class="form-group">
+                <label>Produto</label>
+                <select id="stockProduct" required></select>
+            </div>
+
+            <div class="form-group">
+                <label>Tipo</label>
+                <select id="stockType">
+                    <option value="Entrada">Entrada</option>
+                    <option value="Saída">Saída</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Quantidade</label>
+                <input type="number" id="stockQuantity" min="1" required>
+            </div>
+
+            <button class="btn btn-primary btn-full" type="submit">
+                Registrar movimentação
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ================= MODAL FINANCEIRO ================= -->
+
+<div class="modal" id="financeModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Nova movimentação</h2>
+            <button class="close" onclick="closeModal('financeModal')">×</button>
+        </div>
+
+        <form id="financeForm">
+
+            <div class="form-group">
+                <label>Descrição *</label>
+                <input id="financeDescription" required placeholder="Ex: Venda de produto">
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Tipo</label>
+                    <select id="financeTypeInput">
+                        <option value="Entrada">Entrada</option>
+                        <option value="Saída">Saída</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Valor *</label>
+                    <input id="financeValue" type="number" step="0.01" min="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Categoria</label>
+                    <select id="financeCategory">
+                        <option>Vendas</option>
+                        <option>Estoque</option>
+                        <option>Aluguel</option>
+                        <option>Marketing</option>
+                        <option>Outros</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Forma de pagamento</label>
+                    <select id="financePayment">
+                        <option>PIX</option>
+                        <option>Dinheiro</option>
+                        <option>Cartão</option>
+                        <option>Transferência</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button class="btn btn-primary btn-full" type="submit">
+                Salvar movimentação
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ================= MODAL ORÇAMENTO ================= -->
+
+<div class="modal" id="budgetModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Novo orçamento</h2>
+            <button class="close" onclick="closeModal('budgetModal')">×</button>
+        </div>
+
+        <form id="budgetForm">
+
+            <div class="form-group">
+                <label>Cliente</label>
+                <select id="budgetClient"></select>
+            </div>
+
+            <div class="form-group">
+                <label>Produto</label>
+                <select id="budgetProduct" onchange="updateBudgetTotal()"></select>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Quantidade</label>
+                    <input type="number" id="budgetQuantity" value="1" min="1" oninput="updateBudgetTotal()">
+                </div>
+
+                <div class="form-group">
+                    <label>Desconto (R$)</label>
+                    <input type="number" id="budgetDiscount" value="0" min="0" step="0.01" oninput="updateBudgetTotal()">
+                </div>
+
+                <div class="form-group">
+                    <label>Validade</label>
+                    <input type="date" id="budgetValidity">
+                </div>
+
+                <div class="form-group">
+                    <label>Valor total</label>
+                    <input id="budgetTotal" value="R$ 0,00" readonly>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label>Observações</label>
+                <textarea id="budgetNotes" rows="3"></textarea>
+            </div>
+
+            <button class="btn btn-primary btn-full" type="submit">
+                Criar orçamento
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<div id="toast"></div>
+
+
+<script>
+    /* =========================================================
+       RIBEIRO GESTÃO — v2, com dados reais e persistentes
+    ========================================================= */
+
+    const pageTitles = {
+        dashboard: "Dashboard",
+        vendas: "Vendas",
+        produtos: "Produtos",
+        estoque: "Estoque",
+        clientes: "Clientes",
+        fiado: "Fiado / Contas a receber",
+        financeiro: "Financeiro",
+        orcamentos: "Orçamentos",
+        relatorios: "Relatórios",
+        configuracoes: "Configurações"
+    };
+
+    const STORAGE_KEY = "ribeiro-db-v1";
+
+    // Estado de filtros de tela (não persistido)
+    const state = {
+        productSearch: "",
+        productCategory: "",
+        saleSearch: "",
+        saleStatus: "",
+        stockSearch: "",
+        clientSearch: "",
+        financeType: ""
+    };
+
+    let db = null;
+
+    function todayISO() {
+        return new Date().toISOString().slice(0, 10);
+    }
+
+    function daysAgoISO(n) {
+        const d = new Date();
+        d.setDate(d.getDate() - n);
+        return d.toISOString().slice(0, 10);
+    }
+
+    function seedData() {
+        return {
+            nextId: 100,
+            products: [
+                { id: "p1", name: "iPhone 15 128GB", code: "IP15-128", category: "Celulares", brand: "Apple", cost: 3800, price: 4500, quantity: 8, minimum: 3, description: "", lastMovement: daysAgoISO(1) },
+                { id: "p2", name: "AirPods Pro", code: "APP-002", category: "Acessórios", brand: "Apple", cost: 1200, price: 1699, quantity: 3, minimum: 5, description: "", lastMovement: daysAgoISO(9) },
+                { id: "p3", name: "Carregador USB-C", code: "USB-020", category: "Acessórios", brand: "Genérico", cost: 55, price: 99, quantity: 25, minimum: 10, description: "", lastMovement: daysAgoISO(4) }
+            ],
+            clients: [
+                { id: "c1", name: "João Silva", phone: "(11) 99999-1111", email: "joao@email.com", cpf: "", address: "", notes: "", purchases: 12, openAmount: 0 },
+                { id: "c2", name: "Maria Oliveira", phone: "(11) 98888-2222", email: "maria@email.com", cpf: "", address: "", notes: "", purchases: 8, openAmount: 350 },
+                { id: "c3", name: "Carlos Souza", phone: "", email: "", cpf: "", address: "", notes: "", purchases: 3, openAmount: 1250 }
+            ],
+            sales: [
+                { id: "s1", number: 1024, clientId: "c1", clientName: "João Silva", date: todayISO(), total: 850, payment: "PIX", status: "Pago" },
+                { id: "s2", number: 1023, clientId: "c2", clientName: "Maria Oliveira", date: todayISO(), total: 420, payment: "Cartão de débito", status: "Pago" },
+                { id: "s3", number: 1022, clientId: "c3", clientName: "Carlos Souza", date: daysAgoISO(1), total: 1250, payment: "Fiado", status: "Pendente" }
+            ],
+            fiado: [
+                { id: "f1", clientId: "c2", clientName: "Maria Oliveira", original: 700, paid: 350, dueDate: daysAgoISO(-6) },
+                { id: "f2", clientId: "c3", clientName: "Carlos Souza", original: 1250, paid: 0, dueDate: daysAgoISO(4) }
+            ],
+            finance: [
+                { id: "m1", description: "Venda #1024", category: "Vendas", date: todayISO(), payment: "PIX", value: 850, type: "Entrada" },
+                { id: "m2", description: "Compra de mercadorias", category: "Estoque", date: daysAgoISO(1), payment: "Transferência", value: 1200, type: "Saída" }
+            ],
+            budgets: [
+                { id: "b1", number: "ORC-0042", clientName: "João Silva", date: todayISO(), validity: daysAgoISO(-7), total: 2500, status: "Enviado" },
+                { id: "b2", number: "ORC-0041", clientName: "Maria Oliveira", date: daysAgoISO(1), validity: daysAgoISO(-6), total: 1850, status: "Aprovado" }
+            ],
+            settings: {
+                companyName: "Ribeiro Gestão",
+                companyPhone: "(11) 99999-9999",
+                companyEmail: "contato@ribeirogestao.com",
+                companyAddress: "",
+                companyCurrency: "BRL - Real brasileiro"
+            }
+        };
+    }
+
+    function genId(prefix) {
+        db.nextId = (db.nextId || 100) + 1;
+        return prefix + db.nextId;
+    }
+
+    async function loadDB() {
+        try {
+            const result = await window.storage.get(STORAGE_KEY, false);
+            if (result && result.value) {
+                db = JSON.parse(result.value);
+                return;
+            }
+        } catch (err) {
+            // chave ainda não existe — segue para os dados de demonstração
+        }
+        db = seedData();
+        await saveDB();
+    }
+
+    let saveTimer = null;
+    async function saveDB() {
+        try {
+            const result = await window.storage.set(STORAGE_KEY, JSON.stringify(db), false);
+            if (!result) console.error("Falha ao salvar dados.");
+        } catch (err) {
+            console.error("Erro ao salvar dados:", err);
+            showToast("Não foi possível salvar os dados agora.");
+        }
+    }
+
+    async function resetAllData() {
+        if (!confirm("Isso vai apagar todos os dados atuais e restaurar os dados de demonstração. Continuar?")) return;
+        db = seedData();
+        await saveDB();
+        renderAll();
+        showToast("Dados de demonstração restaurados.");
+    }
+
+
+    /* ================= LOGIN ================= */
+
+    const loginForm = document.getElementById("loginForm");
+
+    loginForm.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPassword").value;
+
+        if (email === "admin@ribeiro.com" && password === "123456") {
+
+            document.getElementById("loginScreen").style.display = "none";
+            document.getElementById("app").style.display = "block";
+
+            if (document.getElementById("remember").checked) {
+                localStorage.setItem("ribeiroLogged", "true");
+            }
+
+            await boot();
+
+            showToast("Login realizado com sucesso!");
+
+        } else {
+            document.getElementById("loginError").style.display = "block";
+        }
+
+    });
+
+    function logout() {
+        localStorage.removeItem("ribeiroLogged");
+        document.getElementById("app").style.display = "none";
+        document.getElementById("loginScreen").style.display = "flex";
+        showToast("Sessão encerrada.");
+    }
+
+    function forgotPassword(event) {
+        event.preventDefault();
+        showToast("Entre em contato com o administrador para recuperar o acesso.");
+    }
+
+
+    /* ================= NAVEGAÇÃO ================= */
+
+    document.querySelectorAll(".nav-item[data-page]").forEach(button => {
+
+        button.addEventListener("click", function() {
+
+            const page = this.dataset.page;
+
+            document.querySelectorAll(".page").forEach(item => item.classList.remove("active"));
+            document.getElementById("page-" + page).classList.add("active");
+
+            document.querySelectorAll(".nav-item").forEach(item => item.classList.remove("active"));
+            this.classList.add("active");
+
+            document.getElementById("pageTitle").textContent = pageTitles[page];
+
+            document.getElementById("sidebar").classList.remove("open");
+
+        });
+
+    });
+
+    function toggleSidebar() {
+        document.getElementById("sidebar").classList.toggle("open");
+    }
+
+
+    /* ================= MODAIS ================= */
+
+    function openModal(id) {
+        document.getElementById(id).style.display = "flex";
+    }
+
+    function closeModal(id) {
+        document.getElementById(id).style.display = "none";
+    }
+
+    document.querySelectorAll(".modal").forEach(modal => {
+        modal.addEventListener("click", function(event) {
+            if (event.target === modal) modal.style.display = "none";
+        });
+    });
+
+    document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape") {
+            document.querySelectorAll(".modal").forEach(modal => modal.style.display = "none");
+        }
+    });
+
+
+    /* ================= PRODUTOS ================= */
+
+    function openProductModal(id) {
+
+        const form = document.getElementById("productForm");
+        form.reset();
+
+        if (id) {
+            const product = db.products.find(p => p.id === id);
+            if (!product) return;
+
+            document.getElementById("productModalTitle").textContent = "Editar produto";
+            document.getElementById("productSubmitBtn").textContent = "Salvar alterações";
+            document.getElementById("productId").value = product.id;
+            document.getElementById("productName").value = product.name;
+            document.getElementById("productCode").value = product.code;
+            document.getElementById("productCategory").value = product.category;
+            document.getElementById("productBrand").value = product.brand || "";
+            document.getElementById("productCost").value = product.cost;
+            document.getElementById("productPrice").value = product.price;
+            document.getElementById("productQuantity").value = product.quantity;
+            document.getElementById("productMinimum").value = product.minimum;
+            document.getElementById("productDescription").value = product.description || "";
+        } else {
+            document.getElementById("productModalTitle").textContent = "Novo produto";
+            document.getElementById("productSubmitBtn").textContent = "Cadastrar produto";
+            document.getElementById("productId").value = "";
+            document.getElementById("productQuantity").value = 0;
+            document.getElementById("productMinimum").value = 1;
+        }
+
+        openModal("productModal");
+    }
+
+    function editProduct(id) {
+        openProductModal(id);
+    }
+
+    async function deleteProduct(id) {
+        const product = db.products.find(p => p.id === id);
+        if (!product) return;
+        if (!confirm(`Excluir o produto "${product.name}"? Essa ação não pode ser desfeita.`)) return;
+
+        db.products = db.products.filter(p => p.id !== id);
+        await saveDB();
+        renderAll();
+        showToast("Produto excluído.");
+    }
+
+    document.getElementById("productForm").addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const id = document.getElementById("productId").value;
+        const name = document.getElementById("productName").value.trim();
+        const code = document.getElementById("productCode").value.trim();
+        const category = document.getElementById("productCategory").value;
+        const brand = document.getElementById("productBrand").value.trim();
+        const cost = Number(document.getElementById("productCost").value) || 0;
+        const price = Number(document.getElementById("productPrice").value) || 0;
+        const quantity = Number(document.getElementById("productQuantity").value) || 0;
+        const minimum = Number(document.getElementById("productMinimum").value) || 0;
+        const description = document.getElementById("productDescription").value.trim();
+
+        if (!name || !code) {
+            showToast("Preencha nome e código do produto.");
+            return;
+        }
+
+        const duplicate = db.products.find(p => p.code.toLowerCase() === code.toLowerCase() && p.id !== id);
+        if (duplicate) {
+            showToast("Já existe um produto com esse código.");
+            return;
+        }
+
+        if (id) {
+            const product = db.products.find(p => p.id === id);
+            Object.assign(product, { name, code, category, brand, cost, price, quantity, minimum, description });
+            showToast("Produto atualizado com sucesso!");
+        } else {
+            db.products.push({
+                id: genId("p"),
+                name, code, category, brand, cost, price, quantity, minimum, description,
+                lastMovement: todayISO()
+            });
+            showToast("Produto cadastrado com sucesso!");
+        }
+
+        await saveDB();
+        closeModal("productModal");
+        renderAll();
+
+    });
+
+    function filteredProducts() {
+        const search = state.productSearch.toLowerCase();
+        return db.products.filter(p => {
+            const matchesSearch = !search ||
+                p.name.toLowerCase().includes(search) ||
+                p.code.toLowerCase().includes(search);
+            const matchesCategory = !state.productCategory || p.category === state.productCategory;
+            return matchesSearch && matchesCategory;
+        });
+    }
+
+    function renderProducts() {
+
+        const body = document.getElementById("productBody");
+        const list = filteredProducts();
+
+        if (!list.length) {
+            body.innerHTML = `<tr><td colspan="8" class="empty">Nenhum produto encontrado.</td></tr>`;
+        } else {
+            body.innerHTML = list.map(p => {
+                const low = p.quantity <= p.minimum;
+                return `
+                    <tr>
+                        <td>${escapeHTML(p.name)}</td>
+                        <td>${escapeHTML(p.code)}</td>
+                        <td>${escapeHTML(p.category)}</td>
+                        <td>${formatMoney(p.cost)}</td>
+                        <td>${formatMoney(p.price)}</td>
+                        <td>${p.quantity}</td>
+                        <td><span class="badge ${low ? "badge-warning" : "badge-success"}">${low ? "Baixo" : "Normal"}</span></td>
+                        <td class="actions">
+                            <button class="action-btn" onclick="editProduct('${p.id}')" title="Editar">✏️</button>
+                            <button class="action-btn" onclick="deleteProduct('${p.id}')" title="Excluir">🗑️</button>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        document.getElementById("productCount").textContent = db.products.length;
+        document.getElementById("productLowCount").textContent = db.products.filter(p => p.quantity <= p.minimum).length;
+
+        const invested = db.products.reduce((sum, p) => sum + p.cost * p.quantity, 0);
+        const saleValue = db.products.reduce((sum, p) => sum + p.price * p.quantity, 0);
+
+        document.getElementById("productInvested").textContent = formatMoney(invested);
+        document.getElementById("productSaleValue").textContent = formatMoney(saleValue);
+    }
+
+
+    /* ================= ESTOQUE ================= */
+
+    function openStockModal() {
+        populateProductSelect(document.getElementById("stockProduct"));
+        document.getElementById("stockForm").reset();
+        openModal("stockModal");
+    }
+
+    document.getElementById("stockForm").addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const productId = document.getElementById("stockProduct").value;
+        const type = document.getElementById("stockType").value;
+        const quantity = Number(document.getElementById("stockQuantity").value);
+
+        const product = db.products.find(p => p.id === productId);
+        if (!product || !quantity || quantity <= 0) {
+            showToast("Selecione um produto e uma quantidade válida.");
+            return;
+        }
+
+        if (type === "Saída" && quantity > product.quantity) {
+            showToast(`Estoque insuficiente. Disponível: ${product.quantity}.`);
+            return;
+        }
+
+        product.quantity += (type === "Entrada" ? quantity : -quantity);
+        product.lastMovement = todayISO();
+
+        await saveDB();
+        closeModal("stockModal");
+        renderAll();
+        showToast("Movimentação de estoque registrada!");
+
+    });
+
+    function filteredStock() {
+        const search = state.stockSearch.toLowerCase();
+        return db.products.filter(p => !search || p.name.toLowerCase().includes(search));
+    }
+
+    function renderStock() {
+        const body = document.getElementById("stockBody");
+        const list = filteredStock();
+
+        if (!list.length) {
+            body.innerHTML = `<tr><td colspan="5" class="empty">Nenhum produto encontrado.</td></tr>`;
+            return;
+        }
+
+        body.innerHTML = list.map(p => {
+            const low = p.quantity <= p.minimum;
+            return `
+                <tr>
+                    <td>${escapeHTML(p.name)}</td>
+                    <td>${p.quantity}</td>
+                    <td>${p.minimum}</td>
+                    <td>${formatDate(p.lastMovement)}</td>
+                    <td><span class="badge ${low ? "badge-warning" : "badge-success"}">${low ? "Estoque baixo" : "Normal"}</span></td>
+                </tr>
+            `;
+        }).join("");
+    }
+
+
+    /* ================= CLIENTES ================= */
+
+    function openClientModal(id) {
+
+        const form = document.getElementById("clientForm");
+        form.reset();
+
+        if (id) {
+            const client = db.clients.find(c => c.id === id);
+            if (!client) return;
+
+            document.getElementById("clientModalTitle").textContent = "Editar cliente";
+            document.getElementById("clientSubmitBtn").textContent = "Salvar alterações";
+            document.getElementById("clientId").value = client.id;
+            document.getElementById("clientName").value = client.name;
+            document.getElementById("clientPhone").value = client.phone || "";
+            document.getElementById("clientEmail").value = client.email || "";
+            document.getElementById("clientCpf").value = client.cpf || "";
+            document.getElementById("clientAddress").value = client.address || "";
+            document.getElementById("clientNotes").value = client.notes || "";
+        } else {
+            document.getElementById("clientModalTitle").textContent = "Novo cliente";
+            document.getElementById("clientSubmitBtn").textContent = "Cadastrar cliente";
+            document.getElementById("clientId").value = "";
+        }
+
+        openModal("clientModal");
+    }
+
+    function editClient(id) {
+        openClientModal(id);
+    }
+
+    async function deleteClient(id) {
+        const client = db.clients.find(c => c.id === id);
+        if (!client) return;
+        if (!confirm(`Excluir o cliente "${client.name}"?`)) return;
+
+        db.clients = db.clients.filter(c => c.id !== id);
+        await saveDB();
+        renderAll();
+        showToast("Cliente excluído.");
+    }
+
+    document.getElementById("clientForm").addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const id = document.getElementById("clientId").value;
+        const name = document.getElementById("clientName").value.trim();
+        const phone = document.getElementById("clientPhone").value.trim();
+        const email = document.getElementById("clientEmail").value.trim();
+        const cpf = document.getElementById("clientCpf").value.trim();
+        const address = document.getElementById("clientAddress").value.trim();
+        const notes = document.getElementById("clientNotes").value.trim();
+
+        if (!name) {
+            showToast("Informe o nome do cliente.");
+            return;
+        }
+
+        if (id) {
+            const client = db.clients.find(c => c.id === id);
+            Object.assign(client, { name, phone, email, cpf, address, notes });
+            showToast("Cliente atualizado com sucesso!");
+        } else {
+            db.clients.push({ id: genId("c"), name, phone, email, cpf, address, notes, purchases: 0, openAmount: 0 });
+            showToast("Cliente cadastrado com sucesso!");
+        }
+
+        await saveDB();
+        closeModal("clientModal");
+        renderAll();
+
+    });
+
+    function filteredClients() {
+        const search = state.clientSearch.toLowerCase();
+        return db.clients.filter(c => !search || c.name.toLowerCase().includes(search));
+    }
+
+    function renderClients() {
+        const body = document.getElementById("clientBody");
+        const list = filteredClients();
+
+        if (!list.length) {
+            body.innerHTML = `<tr><td colspan="6" class="empty">Nenhum cliente encontrado.</td></tr>`;
+            return;
+        }
+
+        body.innerHTML = list.map(c => `
+            <tr>
+                <td>${escapeHTML(c.name)}</td>
+                <td>${escapeHTML(c.phone || "-")}</td>
+                <td>${escapeHTML(c.email || "-")}</td>
+                <td>${c.purchases}</td>
+                <td>${formatMoney(c.openAmount)}</td>
+                <td class="actions">
+                    <button class="action-btn" onclick="editClient('${c.id}')" title="Editar">✏️</button>
+                    <button class="action-btn" onclick="deleteClient('${c.id}')" title="Excluir">🗑️</button>
+                </td>
+            </tr>
+        `).join("");
+    }
+
+
+    /* ================= VENDAS ================= */
+
+    function populateProductSelect(select) {
+        select.innerHTML = db.products.map(p =>
+            `<option value="${p.id}">${escapeHTML(p.name)} — ${formatMoney(p.price)} (estoque: ${p.quantity})</option>`
+        ).join("") || `<option value="">Nenhum produto cadastrado</option>`;
+    }
+
+    function populateClientSelect(select, includeFinalConsumer) {
+        const options = db.clients.map(c => `<option value="${c.id}">${escapeHTML(c.name)}</option>`).join("");
+        select.innerHTML = (includeFinalConsumer ? `<option value="">Consumidor final</option>` : "") + options;
+    }
+
+    function openSaleModal() {
+        if (!db.products.length) {
+            showToast("Cadastre ao menos um produto antes de registrar uma venda.");
+            return;
+        }
+        populateClientSelect(document.getElementById("saleClient"), true);
+        populateProductSelect(document.getElementById("saleProduct"));
+        document.getElementById("saleForm").reset();
+        updateSaleTotal();
+        openModal("saleModal");
+    }
+
+    function updateSaleTotal() {
+        const productId = document.getElementById("saleProduct").value;
+        const product = db.products.find(p => p.id === productId);
+        const quantity = Number(document.getElementById("saleQuantity").value) || 0;
+        const discount = Number(document.getElementById("saleDiscount").value) || 0;
+
+        const hint = document.getElementById("saleStockHint");
+        if (product) {
+            hint.textContent = `Estoque disponível: ${product.quantity} unidade(s).`;
+        } else {
+            hint.textContent = "";
+        }
+
+        const total = product ? Math.max(0, product.price * quantity - discount) : 0;
+        document.getElementById("saleTotal").value = formatMoney(total);
+    }
+
+    document.getElementById("saleForm").addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const clientId = document.getElementById("saleClient").value;
+        const productId = document.getElementById("saleProduct").value;
+        const quantity = Number(document.getElementById("saleQuantity").value) || 0;
+        const discount = Number(document.getElementById("saleDiscount").value) || 0;
+        const payment = document.getElementById("salePayment").value;
+
+        const product = db.products.find(p => p.id === productId);
+
+        if (!product || quantity <= 0) {
+            showToast("Selecione um produto e uma quantidade válida.");
+            return;
+        }
+
+        if (quantity > product.quantity) {
+            showToast(`Estoque insuficiente. Disponível: ${product.quantity}.`);
+            return;
+        }
+
+        const total = Math.max(0, product.price * quantity - discount);
+        const client = db.clients.find(c => c.id === clientId);
+        const clientName = client ? client.name : "Consumidor final";
+        const status = payment === "Fiado" ? "Pendente" : "Pago";
+        const lastNumber = db.sales.reduce((max, s) => Math.max(max, s.number), 1000);
+
+        const sale = {
+            id: genId("s"),
+            number: lastNumber + 1,
+            clientId: clientId || null,
+            clientName,
+            date: todayISO(),
+            total,
+            payment,
+            status
+        };
+
+        db.sales.unshift(sale);
+
+        product.quantity -= quantity;
+        product.lastMovement = todayISO();
+
+        if (client) client.purchases += 1;
+
+        if (payment === "Fiado" && client) {
+            client.openAmount += total;
+            db.fiado.push({
+                id: genId("f"),
+                clientId: client.id,
+                clientName: client.name,
+                original: total,
+                paid: 0,
+                dueDate: daysAgoISO(-7)
+            });
+        } else {
+            db.finance.push({
+                id: genId("m"),
+                description: `Venda #${sale.number}`,
+                category: "Vendas",
+                date: todayISO(),
+                payment,
+                value: total,
+                type: "Entrada"
+            });
+        }
+
+        await saveDB();
+        closeModal("saleModal");
+        renderAll();
+        showToast("Venda registrada com sucesso!");
+
+    });
+
+    function filteredSales() {
+        const search = state.saleSearch.toLowerCase();
+        return db.sales.filter(s => {
+            const matchesSearch = !search ||
+                s.clientName.toLowerCase().includes(search) ||
+                String(s.number).includes(search);
+            const matchesStatus = !state.saleStatus || s.status === state.saleStatus;
+            return matchesSearch && matchesStatus;
+        });
+    }
+
+    function renderSales() {
+        const body = document.getElementById("salesBody");
+        const list = filteredSales();
+
+        if (!list.length) {
+            body.innerHTML = `<tr><td colspan="7" class="empty">Nenhuma venda encontrada.</td></tr>`;
+            return;
+        }
+
+        body.innerHTML = list.map(s => `
+            <tr>
+                <td>#${s.number}</td>
+                <td>${escapeHTML(s.clientName)}</td>
+                <td>${formatDate(s.date)}</td>
+                <td>${formatMoney(s.total)}</td>
+                <td>${escapeHTML(s.payment)}</td>
+                <td><span class="badge ${s.status === "Pago" ? "badge-success" : "badge-warning"}">${s.status}</span></td>
+                <td class="actions">
+                    <button class="action-btn" onclick="showToast('Venda #${s.number} — ${escapeHTML(s.clientName)}, ${formatMoney(s.total)}')" title="Ver">👁</button>
+                    <button class="action-btn" onclick="showToast('Enviando para impressão...')" title="Imprimir">🖨</button>
+                </td>
+            </tr>
+        `).join("");
+    }
+
+
+    /* ================= FIADO ================= */
+
+    async function registerFiadoPayment(id) {
+        const entry = db.fiado.find(f => f.id === id);
+        if (!entry) return;
+
+        const remaining = entry.original - entry.paid;
+        const input = prompt(`Valor a receber de ${entry.clientName} (restante: ${formatMoney(remaining)}):`, remaining.toFixed(2));
+        if (input === null) return;
+
+        const amount = Number(input.replace(",", "."));
+        if (!amount || amount <= 0) {
+            showToast("Informe um valor válido.");
+            return;
+        }
+
+        const applied = Math.min(amount, remaining);
+        entry.paid += applied;
+
+        const client = db.clients.find(c => c.id === entry.clientId);
+        if (client) client.openAmount = Math.max(0, client.openAmount - applied);
+
+        db.finance.push({
+            id: genId("m"),
+            description: `Pagamento de fiado — ${entry.clientName}`,
+            category: "Vendas",
+            date: todayISO(),
+            payment: "Dinheiro",
+            value: applied,
+            type: "Entrada"
+        });
+
+        if (entry.paid >= entry.original) {
+            db.fiado = db.fiado.filter(f => f.id !== id);
+        }
+
+        await saveDB();
+        renderAll();
+        showToast("Pagamento registrado!");
+    }
+
+    function renderFiado() {
+        const body = document.getElementById("fiadoBody");
+
+        if (!db.fiado.length) {
+            body.innerHTML = `<tr><td colspan="7" class="empty">Nenhum valor pendente.</td></tr>`;
+        } else {
+            const today = todayISO();
+            body.innerHTML = db.fiado.map(f => {
+                const remaining = f.original - f.paid;
+                const late = f.dueDate < today;
+                const status = late ? "Atrasado" : (f.paid > 0 ? "Parcial" : "Pendente");
+                const badgeClass = late ? "badge-danger" : (f.paid > 0 ? "badge-warning" : "badge-info");
+                return `
+                    <tr>
+                        <td>${escapeHTML(f.clientName)}</td>
+                        <td>${formatMoney(f.original)}</td>
+                        <td>${formatMoney(f.paid)}</td>
+                        <td>${formatMoney(remaining)}</td>
+                        <td>${formatDate(f.dueDate)}</td>
+                        <td><span class="badge ${badgeClass}">${status}</span></td>
+                        <td>
+                            <button class="btn btn-success" onclick="registerFiadoPayment('${f.id}')">
+                                Registrar pagamento
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        const today = todayISO();
+        const total = db.fiado.reduce((sum, f) => sum + (f.original - f.paid), 0);
+        const lateCount = db.fiado.filter(f => f.dueDate < today).length;
+
+        document.getElementById("fiadoTotal").textContent = formatMoney(total);
+        document.getElementById("fiadoOpenCount").textContent = db.fiado.length;
+        document.getElementById("fiadoLateCount").textContent = lateCount;
+    }
+
+
+    /* ================= FINANCEIRO ================= */
+
+    function openFinanceModal() {
+        document.getElementById("financeForm").reset();
+        openModal("financeModal");
+    }
+
+    document.getElementById("financeForm").addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const description = document.getElementById("financeDescription").value.trim();
+        const type = document.getElementById("financeTypeInput").value;
+        const value = Number(document.getElementById("financeValue").value);
+        const category = document.getElementById("financeCategory").value;
+        const payment = document.getElementById("financePayment").value;
+
+        if (!description || !value || value <= 0) {
+            showToast("Preencha a descrição e um valor válido.");
+            return;
+        }
+
+        db.finance.unshift({
+            id: genId("m"),
+            description, category, date: todayISO(), payment, value, type
+        });
+
+        await saveDB();
+        closeModal("financeModal");
+        renderAll();
+        showToast("Movimentação financeira salva!");
+
+    });
+
+    function filteredFinance() {
+        return db.finance.filter(m => !state.financeType || m.type === state.financeType);
+    }
+
+    function renderFinance() {
+        const body = document.getElementById("financeBody");
+        const list = filteredFinance();
+
+        if (!list.length) {
+            body.innerHTML = `<tr><td colspan="6" class="empty">Nenhuma movimentação encontrada.</td></tr>`;
+        } else {
+            body.innerHTML = list.map(m => `
+                <tr>
+                    <td>${escapeHTML(m.description)}</td>
+                    <td>${escapeHTML(m.category)}</td>
+                    <td>${formatDate(m.date)}</td>
+                    <td>${escapeHTML(m.payment)}</td>
+                    <td>${formatMoney(m.value)}</td>
+                    <td><span class="badge ${m.type === "Entrada" ? "badge-success" : "badge-danger"}">${m.type}</span></td>
+                </tr>
+            `).join("");
+        }
+
+        const thisMonth = todayISO().slice(0, 7);
+        const monthEntries = db.finance.filter(m => m.date.slice(0, 7) === thisMonth);
+
+        const income = monthEntries.filter(m => m.type === "Entrada").reduce((sum, m) => sum + m.value, 0);
+        const expense = monthEntries.filter(m => m.type === "Saída").reduce((sum, m) => sum + m.value, 0);
+
+        document.getElementById("financeIn").textContent = formatMoney(income);
+        document.getElementById("financeOut").textContent = formatMoney(expense);
+        document.getElementById("financeBalance").textContent = formatMoney(income - expense);
+        document.getElementById("financeProfit").textContent = formatMoney(monthProfit());
+    }
+
+    function monthProfit() {
+        const thisMonth = todayISO().slice(0, 7);
+
+        const costOfGoods = db.sales
+            .filter(s => s.date.slice(0, 7) === thisMonth)
+            .reduce((sum, s) => sum + 0, 0); // custo detalhado não é rastreado por item; ver despesas abaixo
+
+        const income = db.finance.filter(m => m.type === "Entrada" && m.date.slice(0, 7) === thisMonth)
+            .reduce((sum, m) => sum + m.value, 0);
+        const expense = db.finance.filter(m => m.type === "Saída" && m.date.slice(0, 7) === thisMonth)
+            .reduce((sum, m) => sum + m.value, 0);
+
+        return income - expense;
+    }
+
+
+    /* ================= ORÇAMENTOS ================= */
+
+    function openBudgetModal() {
+        if (!db.products.length) {
+            showToast("Cadastre ao menos um produto antes de criar um orçamento.");
+            return;
+        }
+        populateClientSelect(document.getElementById("budgetClient"), false);
+        populateProductSelect(document.getElementById("budgetProduct"));
+        document.getElementById("budgetForm").reset();
+        updateBudgetTotal();
+        openModal("budgetModal");
+    }
+
+    function updateBudgetTotal() {
+        const productId = document.getElementById("budgetProduct").value;
+        const product = db.products.find(p => p.id === productId);
+        const quantity = Number(document.getElementById("budgetQuantity").value) || 0;
+        const discount = Number(document.getElementById("budgetDiscount").value) || 0;
+
+        const total = product ? Math.max(0, product.price * quantity - discount) : 0;
+        document.getElementById("budgetTotal").value = formatMoney(total);
+    }
+
+    document.getElementById("budgetForm").addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const clientId = document.getElementById("budgetClient").value;
+        const productId = document.getElementById("budgetProduct").value;
+        const quantity = Number(document.getElementById("budgetQuantity").value) || 0;
+        const discount = Number(document.getElementById("budgetDiscount").value) || 0;
+        const validity = document.getElementById("budgetValidity").value || daysAgoISO(-7);
+
+        const client = db.clients.find(c => c.id === clientId);
+        const product = db.products.find(p => p.id === productId);
+
+        if (!product) {
+            showToast("Selecione um produto.");
+            return;
+        }
+
+        const total = Math.max(0, product.price * quantity - discount);
+        const lastNumber = db.budgets.reduce((max, b) => {
+            const n = Number(String(b.number).replace(/\D/g, ""));
+            return Math.max(max, n || 0);
+        }, 40);
+
+        db.budgets.unshift({
+            id: genId("b"),
+            number: "ORC-" + String(lastNumber + 1).padStart(4, "0"),
+            clientName: client ? client.name : "Cliente não informado",
+            date: todayISO(),
+            validity,
+            total,
+            status: "Enviado"
+        });
+
+        await saveDB();
+        closeModal("budgetModal");
+        renderAll();
+        showToast("Orçamento criado com sucesso!");
+
+    });
+
+    function renderBudgets() {
+        const body = document.getElementById("budgetBody");
+
+        if (!db.budgets.length) {
+            body.innerHTML = `<tr><td colspan="7" class="empty">Nenhum orçamento criado.</td></tr>`;
+            return;
+        }
+
+        body.innerHTML = db.budgets.map(b => `
+            <tr>
+                <td>#${escapeHTML(b.number)}</td>
+                <td>${escapeHTML(b.clientName)}</td>
+                <td>${formatDate(b.date)}</td>
+                <td>${formatDate(b.validity)}</td>
+                <td>${formatMoney(b.total)}</td>
+                <td><span class="badge ${b.status === "Aprovado" ? "badge-success" : "badge-info"}">${b.status}</span></td>
+                <td>
+                    <button class="action-btn" onclick="showToast('Orçamento #${escapeHTML(b.number)} visualizado.')">👁</button>
+                    <button class="action-btn" onclick="showToast('Orçamento #${escapeHTML(b.number)} marcado como aprovado.')">✏️</button>
+                </td>
+            </tr>
+        `).join("");
+    }
+
+
+    /* ================= DASHBOARD ================= */
+
+    function renderDashboard() {
+
+        const today = todayISO();
+        const thisMonth = today.slice(0, 7);
+
+        const todaySales = db.sales.filter(s => s.date === today);
+        const monthSales = db.sales.filter(s => s.date.slice(0, 7) === thisMonth);
+
+        const todayTotal = todaySales.reduce((sum, s) => sum + s.total, 0);
+        const monthTotal = monthSales.reduce((sum, s) => sum + s.total, 0);
+
+        document.getElementById("statTodaySales").textContent = formatMoney(todayTotal);
+        document.getElementById("statTodayCount").textContent = `${todaySales.length} venda(s)`;
+
+        document.getElementById("statMonthSales").textContent = formatMoney(monthTotal);
+        document.getElementById("statMonthCount").textContent = `${monthSales.length} venda(s)`;
+
+        document.getElementById("statMonthProfit").textContent = formatMoney(monthProfit());
+
+        const monthExpense = db.finance
+            .filter(m => m.type === "Saída" && m.date.slice(0, 7) === thisMonth)
+            .reduce((sum, m) => sum + m.value, 0);
+        document.getElementById("statExpenses").textContent = formatMoney(monthExpense);
+
+        const receivable = db.fiado.reduce((sum, f) => sum + (f.original - f.paid), 0);
+        const receivableClients = new Set(db.fiado.map(f => f.clientId)).size;
+        document.getElementById("statReceivable").textContent = formatMoney(receivable);
+        document.getElementById("statReceivableCount").textContent = `${receivableClients} cliente(s)`;
+
+        const stockTotal = db.products.reduce((sum, p) => sum + p.quantity, 0);
+        const lowStock = db.products.filter(p => p.quantity <= p.minimum).length;
+        document.getElementById("statStockTotal").textContent = stockTotal;
+        document.getElementById("statLowStock").textContent = `${lowStock} produto(s) baixo(s)`;
+
+        renderChart();
+        renderActivity();
+    }
+
+    function renderChart() {
+        const container = document.getElementById("salesChart");
+        const days = [];
+
+        for (let i = 6; i >= 0; i--) {
+            const date = daysAgoISO(i);
+            const total = db.sales.filter(s => s.date === date).reduce((sum, s) => sum + s.total, 0);
+            days.push({ date, total });
+        }
+
+        const max = Math.max(...days.map(d => d.total), 1);
+        const labels = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+
+        container.innerHTML = days.map(d => {
+            const heightPct = Math.max(6, Math.round((d.total / max) * 100));
+            const label = labels[new Date(d.date + "T00:00:00").getDay()];
+            return `<div class="bar" style="height:${heightPct}%" title="${formatMoney(d.total)}"><span>${label}</span></div>`;
+        }).join("");
+    }
+
+    function renderActivity() {
+        const container = document.getElementById("activityList");
+
+        const events = [];
+
+        db.sales.slice(0, 3).forEach(s => events.push({
+            icon: "🛒", title: `Venda #${s.number}`, detail: `${formatMoney(s.total)} • ${escapeHTML(s.clientName)}`, date: s.date
+        }));
+
+        db.finance.slice(0, 2).forEach(m => events.push({
+            icon: m.type === "Entrada" ? "💰" : "📉", title: escapeHTML(m.description), detail: `${formatMoney(m.value)} • ${m.type}`, date: m.date
+        }));
+
+        if (!events.length) {
+            container.innerHTML = `<div class="empty">Nenhuma atividade recente.</div>`;
+            return;
+        }
+
+        container.innerHTML = events.slice(0, 5).map(e => `
+            <div class="activity">
+                <div class="activity-icon">${e.icon}</div>
+                <div>
+                    <strong>${e.title}</strong>
+                    <small>${e.detail} • ${formatDate(e.date)}</small>
+                </div>
+            </div>
+        `).join("");
+    }
+
+
+    /* ================= CONFIGURAÇÕES ================= */
+
+    function loadSettingsForm() {
+        document.getElementById("companyName").value = db.settings.companyName;
+        document.getElementById("companyPhone").value = db.settings.companyPhone;
+        document.getElementById("companyEmail").value = db.settings.companyEmail;
+        document.getElementById("companyAddress").value = db.settings.companyAddress;
+        document.getElementById("companyCurrency").value = db.settings.companyCurrency;
+    }
+
+    async function saveSettings() {
+        db.settings.companyName = document.getElementById("companyName").value.trim() || "Ribeiro Gestão";
+        db.settings.companyPhone = document.getElementById("companyPhone").value.trim();
+        db.settings.companyEmail = document.getElementById("companyEmail").value.trim();
+        db.settings.companyAddress = document.getElementById("companyAddress").value.trim();
+        db.settings.companyCurrency = document.getElementById("companyCurrency").value;
+
+        await saveDB();
+        showToast("Configurações salvas!");
+    }
+
+
+    /* ================= TEMA ================= */
+
+    function toggleDarkMode() {
+        document.body.classList.toggle("dark");
+        localStorage.setItem("ribeiroTheme", document.body.classList.contains("dark") ? "dark" : "light");
+    }
+
+    if (localStorage.getItem("ribeiroTheme") === "dark") {
+        document.body.classList.add("dark");
+    }
+
+
+    /* ================= EXPORTAÇÃO ================= */
+
+    function exportData() {
+
+        const thisMonth = todayISO().slice(0, 7);
+        const monthSales = db.sales.filter(s => s.date.slice(0, 7) === thisMonth);
+        const monthExpense = db.finance.filter(m => m.type === "Saída" && m.date.slice(0, 7) === thisMonth)
+            .reduce((sum, m) => sum + m.value, 0);
+
+        const rows = [
+            ["Relatório Ribeiro Gestão"],
+            ["Data", new Date().toLocaleDateString("pt-BR")],
+            [],
+            ["Vendas do mês", formatMoney(monthSales.reduce((s, v) => s + v.total, 0))],
+            ["Despesas do mês", formatMoney(monthExpense)],
+            ["Lucro do mês", formatMoney(monthProfit())],
+            [],
+            ["Produtos"],
+            ["Nome", "Código", "Categoria", "Custo", "Venda", "Estoque"],
+            ...db.products.map(p => [p.name, p.code, p.category, p.cost, p.price, p.quantity])
+        ];
+
+        const csv = rows.map(row => row.join(";")).join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "relatorio-ribeiro-gestao.csv";
+        link.click();
+
+        URL.revokeObjectURL(url);
+        showToast("Relatório exportado!");
+    }
+
+
+    /* ================= UTILITÁRIOS ================= */
+
+    function formatMoney(value) {
+        return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(value || 0);
+    }
+
+    function formatDate(iso) {
+        if (!iso) return "-";
+        const [y, m, d] = iso.split("-");
+        return `${d}/${m}/${y}`;
+    }
+
+    function escapeHTML(value) {
+        return String(value ?? "")
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#039;");
+    }
+
+    function showToast(message) {
+        const toast = document.getElementById("toast");
+        toast.textContent = message;
+        toast.style.display = "block";
+        clearTimeout(window.toastTimer);
+        window.toastTimer = setTimeout(() => { toast.style.display = "none"; }, 3000);
+    }
+
+
+    /* ================= RENDER GERAL ================= */
+
+    function renderAll() {
+        renderDashboard();
+        renderProducts();
+        renderStock();
+        renderClients();
+        renderSales();
+        renderFiado();
+        renderFinance();
+        renderBudgets();
+        loadSettingsForm();
+    }
+
+
+    /* ================= INICIALIZAÇÃO ================= */
+
+    async function boot() {
+        if (!db) await loadDB();
+        renderAll();
+    }
+
+    if (localStorage.getItem("ribeiroLogged") === "true") {
+        document.getElementById("loginScreen").style.display = "none";
+        document.getElementById("app").style.display = "block";
+        boot();
+    }
+
+</script>
+
+</body>
+</html>
